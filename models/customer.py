@@ -5,15 +5,28 @@ class Customer(User):
         super().__init__(id, name, surname, email, password, role, createdAt)
 
 
-    def viewProducts():
-        pass
+        self.products = []
 
 
-    def searchProduct():
-        pass
+    def viewProducts(self):
+        if not self.products:
+            print("No product yet")
+            return
+
+        for p in self.products:
+            print(p)
 
 
-    def addToCart():
+
+    def searchProduct(self, productID):
+        for p in self.products:
+            if p.productID == productID:
+                return p
+
+            return None
+
+
+    def addToCart(self, cart):
         pass
 
 

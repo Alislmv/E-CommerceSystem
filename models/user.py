@@ -19,6 +19,7 @@ class User:
             self.__password == newPassword
             return True
 
+        print("New password cannot be same with old password")
         return False
 
 
