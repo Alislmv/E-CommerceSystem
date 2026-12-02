@@ -5,6 +5,7 @@ class Admin(User):
         super().__init__(id, name, surname, email, password, role, createdAt)
 
 
+
     def addProduct(self, productID):
         pass
 
