@@ -23,7 +23,7 @@ class Customer(User):
             if p.productID == productID:
                 return p
 
-            return None
+        return None
 
 
     def addToCart(self, cart):
