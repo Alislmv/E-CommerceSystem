@@ -1,3 +1,4 @@
+from models.product import Product
 from user import User
 
 class Admin(User):
@@ -7,26 +8,47 @@ class Admin(User):
         self.products = []
 
 
-    def addProduct(self, product):
-        if product not in self.products:
-            self.products.append(product)
-            print("Product added successfully")
+    def addProduct(self, name, description, price, productID):
+        for p in self.products:
+            if p.productID == productID:
+                print("Product with this ID already exists")
+                return
 
-        else:
-            print("This product is already exsists")
+        newProduct = Product(name, description, price, productID)
+        self.products.append(newProduct)
+        print("Product added successfully")
 
 
-    def updateProduct(self, productID):
-        pass
+    def updateProduct(self, name, description, price, productID):
+        for p in self.products:
+            if p.productID == productID:
+                p.updateProduct(name, description, price)
+                print("Product updated successfully")
+                return
 
 
     def deleteProduct(self, productID):
-        pass
+        for p in self.products:
+            if p.productID == productID:
+                self.products.remove(p)
+                print("Product deleted successfully")
+                return
+
+    def manageOrders(self, orders):
+        if not orders:
+            print("No orders found")
+            return
+
+        for order in orders:
+            print(order)
+        
 
 
-    def manageOrders():
-        pass
+    def manageUsers(self, users):
+        if not users:
+            print("No users found")
+            return
 
-
-    def manageUsers():
-        pass
+        for user in users:
+            print(user)
+        

@@ -3,10 +3,10 @@ class Category:
         self.id = id
         self.name = name
         self.description = description
-        self.is_active = isActive
+        self.isActive = isActive
 
     def getCategoryInfo(self):
-        return f"ID: {self.id}\nName: {self.name}\nDescription: {self.description}\n"
+        return f"ID: {self.id}\nName: {self.name}\nDescription: {self.description}\nIs Active: {self.isActive}"
 
     def __str__(self):
         return f"{self.name} {self.description}"
