@@ -16,7 +16,7 @@ class User:
 
     def changePassword(self, newPassword):
         if newPassword != self.__password:
-            self.__password == newPassword
+            self.__password = newPassword
             return True
 
         print("New password cannot be same with old password")
@@ -24,4 +24,4 @@ class User:
 
 
     def getProfile(self):
-        return f"ID: {self.id}\nName: {self.name}\nSurname: {self.surname}\nEmail: {self.email}\nPassword: {self.__password}\nRole: {self.role}\nCreated At: {self.createdAt}"
+        return f"ID: {self.id}\nName: {self.name}\nSurname: {self.surname}\nEmail: {self.email}\nRole: {self.role}\nCreated At: {self.createdAt}"

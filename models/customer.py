@@ -23,20 +23,34 @@ class Customer(User):
             if p.productID == productID:
                 return p
 
-            return None
+        return None
 
 
-    def addToCart(self, cart):
-        pass
+    def addToCart(self, product):
+        self.cart.append(product)
 
 
-    def removeFromCart():
-        pass
+    def removeFromCart(self, product):
+        self.cart.remove(product)
 
 
-    def checkout():
-        pass
+    def checkout(self, cart):
+        if not cart:
+            print("Cart is empty")
+            return
 
+        total = 0
+        for p in cart:
+            total += p.price
 
-    def viewOrders():
-        pass
+        print(f"Total amount: {total}")
+        print("Checkout successful")
+        
+
+    def viewOrders(self, orders):
+        if not orders:
+            print("No orders found")
+            return
+
+        for order in orders:
+            print(order)
