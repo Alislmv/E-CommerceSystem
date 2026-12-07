@@ -1,4 +1,5 @@
 from user import User
+from product import *
 
 class Admin(User):
     def __init__(self, id, name, surname, email, password, role, createdAt):
@@ -16,17 +17,25 @@ class Admin(User):
             print("This product is already exsists")
 
 
-    def updateProduct(self, productID):
-        pass
+    def updateProduct(self, productId, newName):
+        for p in self.products:
+            if p.id == productId:
+                p.name = newName
+                return p
+        print("Product not found")
+
+    def deleteProduct(self, product):
+        if product in self.products:
+            self.products.remove(product)
+        else:
+            print("Product not found")
 
 
-    def deleteProduct(self, productID):
-        pass
+    def manageOrders(self, orders):
+        for o in orders:
+            print(o)
 
 
-    def manageOrders():
-        pass
-
-
-    def manageUsers():
-        pass
+    def manageUsers(self, users):
+        for u in users:
+            print(u)
