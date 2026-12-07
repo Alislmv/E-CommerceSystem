@@ -1,42 +1,75 @@
-class ValidationError(Exception):
-    def __init__(self, message):
-        self.message = message
-        super().__init__(f"{self.__class__.__name__}: {message}")
+from exceptions.customExceptions import *
 
-class NameSurnameValidationError(ValidationError):
-    @classmethod
-    def check(cls, name, surname):
-        if not name.strip() or not surname.strip():
-            raise cls("Name and surname cannot be empty")
-        if name.isdigit() or surname.isdigit():
-            raise cls("Name and surname cannot contain only digits")
+def getNameSurname():
+    try:
+        name = input("Enter your name: ")
+        surname = input("Enter your surname: ")
+        NameSurnameValidationError.check(name, surname)
+        return name, surname
+    except NameSurnameValidationError as e:
+        print(e)
+        return None, None
 
-class PasswordValidationError(ValidationError):
-    @classmethod
-    def check(cls, password):
-        if len(password) < 8:
-            raise cls("Password must be at least 8 characters long")
+def getPassword():
+    try:
+        password = input("Enter your password: ")
+        PasswordValidationError.check(password)
+        return password
+    except PasswordValidationError as e:
+        print(e)
+        return None
 
-class EmailValidationError(ValidationError):
-    @classmethod
-    def check(cls, email):
-        if len(email.strip()) == 0:
-            raise cls("Email cannot be empty")
-        if "@" not in email or "." not in email:
-            raise cls("Invalid email format")
+def getEmail():
+    try:
+        email = input("Enter your email: ")
+        EmailValidationError.check(email)
+        return email
+    except EmailValidationError as e:
+        print(e)
+        return None
 
-class RoleValidationError(ValidationError):
-    @classmethod
-    def check(cls, role):
-        if role not in ["admin", "user"]:
-            raise cls("Role must be either 'admin' or 'user'")
+def getRole():
+    try:
+        role = input("Enter your role (admin/user): ")
+        RoleValidationError.check(role)
+        return role
+    except RoleValidationError as e:
+        print(e)
+        return None
 
-class ProductValidationError(ValidationError):
-    @classmethod
-    def check(cls, name, description, price):
-        if not name.strip():
-            raise cls("Product name cannot be empty")
-        if not description.strip():
-            raise cls("Product description cannot be empty")
+def getProductData():
+    try:
+        name = input("Enter product name: ")
+        description = input("Enter product description: ")
+        price = float(input("Enter product price: "))
+        ProductValidationError.check(name, description, price)
+        return name, description, price
+    except ProductValidationError as e:
+        print(e)
+        return None, None, None
+
+def getPrice():
+    try:
+        price = float(input("Enter product price: "))
         if price < 0:
-            raise cls("Product price cannot be negative")
+            raise ValueError("Price cannot be negative")
+        return price
+    except ValueError as e:
+        print(e)
+        return None
+
+def GetInt():
+    while True:
+        try:
+            value = int(input("Enter an integer: "))
+            return value
+        except ValueError:
+            print("Invalid input. Please enter a valid integer.")
+
+def GetFloat():
+    while True:
+        try:
+            value = float(input("Enter a float: "))
+            return value
+        except ValueError:
+            print("Invalid input. Please enter a valid float.")
