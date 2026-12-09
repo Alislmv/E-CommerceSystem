@@ -1,44 +1,128 @@
-class ValidationError(Exception):
+class ECommerceError(Exception):
+    """Base class for expected application errors."""
+
+
+class ValidationError(ECommerceError, ValueError):
     def __init__(self, message):
         self.message = message
-        super().__init__(f"{self.__class__.__name__}: {message}")
+        super().__init__(message)
+
+
+class AuthorizationError(ECommerceError):
+    pass
+
+
+class PersistenceError(ECommerceError):
+    pass
+
+
+class InvalidCredentialsError(ECommerceError):
+    pass
+
+
+class UserNotFoundError(ECommerceError):
+    pass
+
+
+class ProductNotFoundError(ECommerceError):
+    pass
+
+
+class CategoryNotFoundError(ECommerceError):
+    pass
+
+
+class OrderNotFoundError(ECommerceError):
+    pass
+
+
+class EmptyCartError(ValidationError):
+    pass
+
+
+class InsufficientStockError(ValidationError):
+    pass
+
+
+class DuplicateEmailError(ValidationError):
+    pass
+
+
+class DuplicateCategoryError(ValidationError):
+    pass
+
+
+class InvalidOrderStatusError(ValidationError):
+    pass
+
 
 class NameSurnameValidationError(ValidationError):
     @classmethod
     def check(cls, name, surname):
-        if not name.strip() or not surname.strip():
-            raise cls("Name and surname cannot be empty")
-        if name.isdigit() or surname.isdigit():
-            raise cls("Name and surname cannot contain only digits")
+        from utils.validators import validateName
+
+        try:
+            validateName(name)
+            validateName(surname, "Surname")
+        except ValidationError as e:
+            raise cls(str(e)) from e
+
 
 class PasswordValidationError(ValidationError):
     @classmethod
     def check(cls, password):
-        if len(password) < 8:
-            raise cls("Password must be at least 8 characters long")
+        from utils.validators import validatePassword
+
+        try:
+            validatePassword(password)
+        except ValidationError as e:
+            raise cls(str(e)) from e
+
 
 class EmailValidationError(ValidationError):
     @classmethod
     def check(cls, email):
-        if len(email.strip()) == 0:
-            raise cls("Email cannot be empty")
-        if "@" not in email or "." not in email:
-            raise cls("Invalid email format")
-        if email.count("@gmail.com") != 1 or not email.endswith("@gmail.com"):
-            raise cls("Please enter a valid Gmail address")
+        from utils.validators import validateEmail
+
+        try:
+            validateEmail(email)
+        except ValidationError as e:
+            raise cls(str(e)) from e
+
 
 class RoleValidationError(ValidationError):
     @classmethod
     def check(cls, role):
-        if role not in ["admin", "user"]:
-            raise cls("Role must be either admin or user")
+        if role not in {"admin", "customer"}:
+            raise cls("Role must be either admin or customer")
+
 
 class ProductValidationError(ValidationError):
     @classmethod
     def check(cls, name, description, price):
-        if not name.strip():
-            raise cls("Product name cannot be empty")
-        if not description.strip():
-            raise cls("Product description cannot be empty")
-        if price < 0:
-            raise cls("Product price cannot be negative")
+        from utils.validators import (
+            validateDescription,
+            validatePrice,
+            validateProductName,
+        )
+
+        try:
+            validateProductName(name)
+            validateDescription(description)
+            validatePrice(price)
+        except ValidationError as e:
+            raise cls(str(e)) from e
+
+
+class PasswordConfirmationError(ValidationError):
+    @classmethod
+    def check(cls, password, confirmation):
+        from utils.validators import validateConfirmPassword
+
+        try:
+            validateConfirmPassword(password, confirmation)
+        except ValidationError as e:
+            raise cls(str(e)) from e
+
+
+PasswordMismatchError = PasswordConfirmationError

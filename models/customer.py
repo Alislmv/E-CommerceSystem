@@ -1,56 +1,63 @@
-from user import User
+from models.cart import Cart
+from models.user import User
+
 
 class Customer(User):
-    def __init__(self, id, name, surname, email, password, role, createdAt):
-        super().__init__(id, name, surname, email, password, role, createdAt)
+    def __init__(
+        self,
+        id,
+        name,
+        surname,
+        email,
+        passwordHash,
+        passwordSalt,
+        role,
+        createdAt,
+        isBlocked=False,
+        cart=None,
+    ):
+        super().__init__(
+            id,
+            name,
+            surname,
+            email,
+            passwordHash,
+            passwordSalt,
+            role,
+            createdAt,
+            isBlocked,
+        )
+        if self.role != "customer":
+            raise ValueError("Customer users must have the customer role")
+        self.cart = cart if cart is not None else Cart(self.id)
 
+    def getDashboard(self):
+        return f"Customer dashboard: {self.getFullName()}"
 
-        self.products = []
+    def viewProducts(self, productService):
+        return productService.listProducts(self)
 
+    def searchProducts(self, productService, query):
+        return productService.searchProducts(self, query)
 
-    def viewProducts(self):
-        if not self.products:
-            print("No product yet")
-            return
+    def addToCartThroughService(self, cartService, productId, quantity):
+        return cartService.addToCart(self, productId, quantity)
 
-        for p in self.products:
-            print(p)
+    def removeFromCartThroughService(self, cartService, productId):
+        return cartService.removeFromCart(self, productId)
 
-
-
-    def searchProduct(self, productID):
-        for p in self.products:
-            if p.productID == productID:
-                return p
-
-        return None
-
+    def checkout(self, orderService, shippingAddress):
+        return orderService.checkout(self, shippingAddress)
 
     def addToCart(self, product):
-        self.cart.append(product)
-
+        return self.cart.addItem(product, 1)
 
     def removeFromCart(self, product):
-        self.cart.remove(product)
+        productId = getattr(product, "id", getattr(product, "productId", product))
+        return self.cart.removeItem(productId)
 
+    def checkout(self, orderService, shippingAddress):
+        return orderService.checkout(self, shippingAddress)
 
-    def checkout(self, cart):
-        if not cart:
-            print("Cart is empty")
-            return
-
-        total = 0
-        for p in cart:
-            total += p.price
-
-        print(f"Total amount: {total}")
-        print("Checkout successful")
-        
-
-    def viewOrders(self, orders):
-        if not orders:
-            print("No orders found")
-            return
-
-        for order in orders:
-            print(order)
+    def viewOrders(self, orderService):
+        return orderService.listMyOrders(self)

@@ -1,0 +1,13 @@
+[
+    {
+        "id": "ace73e9a",
+        "name": "Ali",
+        "surname": "Salimov",
+        "email": "alisalimov123@gmail.com",
+        "password_hash": "97231538ce0bd3f7669c1a52662a7a328aa4c2d404d28d44bfc0a1d0a3fcb6a4",
+        "password_salt": "3746cd94453d8486d98942b53ec454a2",
+        "role": "admin",
+        "created_at": "2026-12-09T14:54:09.392990",
+        "is_blocked": false
+    }
+]

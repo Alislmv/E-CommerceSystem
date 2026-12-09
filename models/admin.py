@@ -1,78 +1,72 @@
-from models.product import Product
-from user import User
-from product import *
+from models.user import User
+
 
 class Admin(User):
-    def __init__(self, id, name, surname, email, password, role, createdAt):
-        super().__init__(id, name, surname, email, password, role, createdAt)
+    def __init__(
+        self,
+        id,
+        name,
+        surname,
+        email,
+        passwordHash,
+        passwordSalt,
+        role,
+        createdAt,
+        isBlocked=False,
+    ):
+        super().__init__(
+            id,
+            name,
+            surname,
+            email,
+            passwordHash,
+            passwordSalt,
+            role,
+            createdAt,
+            isBlocked,
+        )
+        if self.role != "admin":
+            raise ValueError("Admin users must have the admin role")
 
-        self.products = []
+    def getDashboard(self):
+        return f"Admin dashboard: {self.getFullName()}"
 
+    def addProduct(self, productService, name, description, price, stock, categoryId):
+        return productService.addProduct(
+            self,
+            name,
+            description,
+            price,
+            stock,
+            categoryId,
+        )
 
-    def addProduct(self, name, description, price, productID):
-        for p in self.products:
-            if p.productID == productID:
-                print("Product with this ID already exists")
-                return
+    def updateProduct(
+        self,
+        productService,
+        productId,
+        name,
+        description,
+        price,
+        stock,
+        categoryId,
+    ):
+        return productService.updateProduct(
+            self,
+            productId,
+            name,
+            description,
+            price,
+            stock,
+            categoryId,
+        )
 
-        newProduct = Product(name, description, price, productID)
-        self.products.append(newProduct)
-        print("Product added successfully")
+    def deleteProduct(self, productService, productId):
+        return productService.deleteProduct(self, productId)
 
+    def manageOrders(self, orderService):
+        return orderService.listAllOrders(self)
 
-    def updateProduct(self, productId, newName):
-        for p in self.products:
-            if p.id == productId:
-                p.name = newName
-                return p
-        print("Product not found")
+    def manageUsers(self, userService):
+        return userService.listCustomers(self)
 
-    def deleteProduct(self, product):
-        if product in self.products:
-            self.products.remove(product)
-        else:
-            print("Product not found")
-
-
-    def manageOrders(self, orders):
-        for o in orders:
-            print(o)
-
-
-    def manageUsers(self, users):
-        for u in users:
-            print(u)
-
-    def updateProduct(self, name, description, price, productID):
-        for p in self.products:
-            if p.productID == productID:
-                p.updateProduct(name, description, price)
-                print("Product updated successfully")
-                return
-
-
-    def deleteProduct(self, productID):
-        for p in self.products:
-            if p.productID == productID:
-                self.products.remove(p)
-                print("Product deleted successfully")
-                return
-
-    def manageOrders(self, orders):
-        if not orders:
-            print("No orders found")
-            return
-
-        for order in orders:
-            print(order)
-        
-
-
-    def manageUsers(self, users):
-        if not users:
-            print("No users found")
-            return
-
-        for user in users:
-            print(user)
-        

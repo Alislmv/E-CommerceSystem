@@ -1,75 +1,94 @@
-from exceptions.customExceptions import *
+from numbers import Real
 
-def getNameSurname():
-    try:
-        name = input("Enter your name: ")
-        surname = input("Enter your surname: ")
-        NameSurnameValidationError.check(name, surname)
-        return name, surname
-    except NameSurnameValidationError as e:
-        print(e)
-        return None, None
+from exceptions.customExceptions import InsufficientStockError, ValidationError
 
-def getPassword():
-    try:
-        password = input("Enter your password: ")
-        PasswordValidationError.check(password)
-        return password
-    except PasswordValidationError as e:
-        print(e)
-        return None
 
-def getEmail():
-    try:
-        email = input("Enter your email: ")
-        EmailValidationError.check(email)
-        return email
-    except EmailValidationError as e:
-        print(e)
-        return None
+def validateNotEmpty(value, fieldName):
+    if not isinstance(value, str) or not value.strip():
+        raise ValidationError(f"{fieldName} cannot be empty")
+    return value.strip()
 
-def getRole():
-    try:
-        role = input("Enter your role (admin/user): ")
-        RoleValidationError.check(role)
-        return role
-    except RoleValidationError as e:
-        print(e)
-        return None
 
-def getProductData():
-    try:
-        name = input("Enter product name: ")
-        description = input("Enter product description: ")
-        price = float(input("Enter product price: "))
-        ProductValidationError.check(name, description, price)
-        return name, description, price
-    except ProductValidationError as e:
-        print(e)
-        return None, None, None
+def validateName(value, fieldName="Name"):
+    return validateNotEmpty(value, fieldName)
 
-def getPrice():
-    try:
-        price = float(input("Enter product price: "))
-        if price < 0:
-            raise ValueError("Price cannot be negative")
-        return price
-    except ValueError as e:
-        print(e)
-        return None
 
-def GetInt():
-    while True:
-        try:
-            value = int(input("Enter an integer: "))
-            return value
-        except ValueError:
-            print("Invalid input. Please enter a valid integer.")
+def validateEmail(email):
+    email = validateNotEmpty(email, "Email").lower()
+    if not email.endswith("@gmail.com"):
+        raise ValidationError("Email must end with @gmail.com")
+    return email
 
-def GetFloat():
-    while True:
-        try:
-            value = float(input("Enter a float: "))
-            return value
-        except ValueError:
-            print("Invalid input. Please enter a valid float.")
+
+def validatePassword(password):
+    if len(password) < 8:
+        raise ValidationError("Password must contain at least 8 characters")
+    return password
+
+
+def validateConfirmPassword(password, confirmation):
+    if password != confirmation:
+        raise ValidationError("Passwords do not match")
+    return confirmation
+
+
+def validateProductName(name):
+    name = validateNotEmpty(name, "Product name")
+    if len(name) < 2:
+        raise ValidationError("Product name must contain at least 2 characters")
+    return name
+
+
+def validatePrice(price):
+    if price < 0:
+        raise ValidationError("Price must be a number greater than zero")
+    return float(price)
+
+
+def validateStock(stock):
+    if stock < 0:
+        raise ValidationError("Stock must be a number greater than zero")
+    return stock
+
+
+def validateDescription(description):
+    return validateNotEmpty(description, "Description")
+
+
+def validateQuantity(quantity):
+    if quantity < 1:
+        raise ValidationError("Quantity must be a positive integer")
+    return quantity
+
+
+def validateStockAvailability(quantity, stock):
+    validateQuantity(quantity)
+    if quantity > stock:
+        raise InsufficientStockError("Requested quantity exceeds available stock")
+
+
+def validateOrderStatus(status):
+    allowed = {"Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"}
+    if status not in allowed:
+        raise ValidationError("Invalid order status")
+    return status
+
+
+def validateShippingAddress(address):
+    return validateNotEmpty(address, "Shipping address")
+
+
+def validateId(value, fieldName="ID"):
+    return validateNotEmpty(str(value) if value is not None else "", fieldName)
+
+
+def validatePositiveNumber(value, fieldName="Value"):
+    if isinstance(value, bool) or not isinstance(value, Real) or value <= 0:
+        raise ValidationError(f"{fieldName} must be a positive number")
+    return value
+
+
+def validateNonNegativeNumber(value, fieldName="Value"):
+    if isinstance(value, bool) or not isinstance(value, Real) or value < 0:
+        raise ValidationError(f"{fieldName} must be a non-negative number")
+    return float(value)
