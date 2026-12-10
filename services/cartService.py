@@ -39,7 +39,12 @@ class CartService:
 
     def updateQuantity(self, customer, productId, quantity):
         requireCustomer(customer)
-        if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity < 0:
+        if (
+            quantity is True
+            or quantity is False
+            or not isinstance(quantity, int)
+            or quantity < 0
+        ):
             raise ValidationError("Quantity must be a non-negative integer")
         cart = self.getCart(customer)
         item = next(

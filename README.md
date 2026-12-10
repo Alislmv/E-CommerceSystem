@@ -1,14 +1,15 @@
 # E-Commerce Management System
 
-Console-based e-commerce management application built with Python, OOP and JSON
+Web-based e-commerce management application built with Python, OOP and JSON
 files. Products, categories, users, carts and orders are saved under `database/`
-and remain available after exit.
+and remain available after exit. The `database/` folder must exist before
+running the application.
 
 ## Features
 
 - Customer registration and login with salted PBKDF2 password hashes.
-- First-run admin setup; admin role cannot be selected during customer signup.
-- Empty initial product catalog; admins create their own categories and products.
+- Separate admin and customer registration; customer signup always creates a customer.
+- Sample categories and products are included; admins can manage them or add more.
 - Product and category management with validation and soft deactivation.
 - Customer product browsing, case-insensitive search and price/category filters.
 - Persistent shopping carts, stock checks and checkout.
@@ -36,27 +37,18 @@ Use Python 3.10 or later. Install the dependencies from the project root:
 python -m pip install -r requirements.txt
 ```
 
-Run the Gradio storefront (the default). The terminal prints its local URL:
+Run the Gradio storefront. The terminal prints its local URL:
 
 ```powershell
 python main.py
 ```
 
-To open the console menus instead:
-
-```powershell
-python main.py --console
-```
-
-You can also explicitly launch the website with `python main.py --web`. Both
-interfaces begin with a choice between **Administrator** and **Customer**. On a
-new database, choose Administrator and use the **Create first administrator**
-tab to set the email and password; use those same credentials to sign in. This
-setup tab is only shown until the first admin account exists. Customers can
-register separately. The catalog starts empty; no example products or
-categories are inserted. Admins create categories before adding products.
-Passwords are never stored as plain text, and customer registration always
-assigns the `customer` role.
+The website begins with a choice between **Administrator** and **Customer**.
+Choose **Register** to create an administrator or customer account, then use
+the same email and password to sign in. The catalog includes sample products
+and categories. Admins can create more categories and products. Passwords are
+never stored as plain text, and customer registration always assigns the
+`customer` role.
 
 ## Main operations
 
@@ -78,9 +70,8 @@ Pending or Confirmed order restores its stock once.
   for compatibility.
 - Passwords require at least eight characters, including uppercase, lowercase
   and a digit; they are hashed with PBKDF2-HMAC-SHA256 and a random salt.
-- Customer registration always creates a Customer. The first admin is created
-  during setup; creating additional admins requires valid existing admin
-  credentials.
+- Customer registration always creates a Customer. Administrator registration
+  creates an Admin account.
 - Service methods enforce admin/customer permissions, including ownership of
   carts and orders.
 - Product names, prices, stock, categories, quantities and shipping addresses
@@ -92,7 +83,7 @@ Pending or Confirmed order restores its stock once.
 
 The service workflow was checked against temporary JSON files:
 
-- The new catalog starts empty and can be populated through admin controls.
+- Sample products and categories load from the JSON database files.
 - Registration/login, duplicate-email rejection and password-hash persistence.
 - Admin-only product creation and customer authorization rejection.
 - Repeated cart additions, stock-limit rejection, checkout stock deduction and
@@ -101,6 +92,6 @@ The service workflow was checked against temporary JSON files:
   cancellation; repeated cancellation is rejected.
 - Blocked customers cannot log in.
 
-To exercise the console manually, run `python main.py`, create the initial
-admin, register a customer, then test product browsing, cart checkout and order
-management from the corresponding role panels.
+To exercise the application, run `python main.py`, create an admin, register a
+customer, then test product browsing, cart checkout and order management from
+the corresponding role panels.

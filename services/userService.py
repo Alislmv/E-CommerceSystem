@@ -90,7 +90,7 @@ class UserService:
         email = validateEmail(email)
         if any(
             str(user.get("id")) != str(admin.id)
-            and user.get("email", "").casefold() == email
+            and user.get("email", "").lower() == email
             for user in self.userRepository.getAll()
         ):
             raise DuplicateEmailError(f"Email '{email}' is already registered")

@@ -1,19 +1,8 @@
-from exceptions.customExceptions import (
-    AuthorizationError,
-    DuplicateEmailError,
-    InvalidCredentialsError,
-    UserNotFoundError,
-    ValidationError,
-)
+from exceptions.customExceptions import *
 from models.admin import Admin
 from models.customer import Customer
 from utils.helpers import createdAt, hashPassword, uniqueId
-from utils.validators import (
-    validateConfirmPassword,
-    validateEmail,
-    validateName,
-    validatePassword,
-)
+from utils.validators import *
 
 
 def requireAdmin(actor):
@@ -62,7 +51,7 @@ class AuthService:
             (
                 user
                 for user in self.userRepository.getAll()
-                if user.get("email", "").casefold() == email
+                if user.get("email", "").lower() == email
             ),
             None,
         )
@@ -123,7 +112,7 @@ class AuthService:
         validatePassword(password)
         validateConfirmPassword(password, confirmPassword)
         if any(
-            user.get("email", "").casefold() == email
+            user.get("email", "").lower() == email
             for user in self.userRepository.getAll()
         ):
             raise DuplicateEmailError(f"Email '{email}' is already registered")

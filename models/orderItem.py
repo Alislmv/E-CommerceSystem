@@ -36,5 +36,5 @@ class OrderItem:
         )
 
     def __str__(self):
-        return f"{self.quantity} x {self.name} @ ${self.unitPrice:.2f} each"
+        return f"{self.quantity} x {self.name} @ ${round(self.unitPrice, 2)} each"
     

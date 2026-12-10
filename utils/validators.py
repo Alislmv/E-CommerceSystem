@@ -1,5 +1,3 @@
-from numbers import Real
-
 from exceptions.customExceptions import InsufficientStockError, ValidationError
 
 
@@ -83,12 +81,22 @@ def validateId(value, fieldName="ID"):
 
 
 def validatePositiveNumber(value, fieldName="Value"):
-    if isinstance(value, bool) or not isinstance(value, Real) or value <= 0:
+    if (
+        value is True
+        or value is False
+        or (not isinstance(value, int) and not isinstance(value, float))
+        or value <= 0
+    ):
         raise ValidationError(f"{fieldName} must be a positive number")
     return value
 
 
 def validateNonNegativeNumber(value, fieldName="Value"):
-    if isinstance(value, bool) or not isinstance(value, Real) or value < 0:
+    if (
+        value is True
+        or value is False
+        or (not isinstance(value, int) and not isinstance(value, float))
+        or value < 0
+    ):
         raise ValidationError(f"{fieldName} must be a non-negative number")
     return float(value)

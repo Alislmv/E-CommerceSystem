@@ -72,7 +72,7 @@ class Order:
             f"Customer: {self.customerName}\n"
             f"Date: {self.orderDate}\n"
             f"Status: {self.status}\n"
-            f"Total: {self.totalPrice:.2f}"
+            f"Total: {round(self.totalPrice, 2)}"
         )
 
     @classmethod
@@ -88,4 +88,4 @@ class Order:
         )
 
     def __str__(self):
-        return f"Order {self.id} - {self.status} - ${self.totalPrice:.2f}"
+        return f"Order {self.id} - {self.status} - ${round(self.totalPrice, 2)}"

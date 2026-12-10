@@ -1,23 +1,22 @@
 import json
 import os
-from pathlib import Path
 
 from exceptions.customExceptions import PersistenceError
 
 
 class JsonRepo:
     def __init__(self, filePath, idField="id"):
-        self.filePath = Path(filePath)
+        self.filePath = str(filePath)
         self.idField = idField
 
     def read(self):
-        self.filePath.parent.mkdir(parents=True, exist_ok=True)
-        if not self.filePath.exists():
+        if not os.path.exists(self.filePath):
             self.write([])
             return []
 
         try:
-            content = self.filePath.read_text(encoding="utf-8")
+            with open(self.filePath, "r", encoding="utf-8") as file:
+                content = file.read()
         except (OSError, PermissionError) as error:
             raise PersistenceError(
                 f"Could not read {self.filePath}: {error}"
@@ -44,21 +43,18 @@ class JsonRepo:
         if not isinstance(data, list) or any(not isinstance(item, dict) for item in data):
             raise TypeError("JSON repository data must be a list of dictionaries")
 
-        self.filePath.parent.mkdir(parents=True, exist_ok=True)
-        temporaryPath = self.filePath.with_suffix(self.filePath.suffix + ".tmp")
+        temporaryPath = self.filePath + ".tmp"
         try:
-            temporaryPath.write_text(
-                json.dumps(data, ensure_ascii=False, indent=4),
-                encoding="utf-8",
-            )
+            with open(temporaryPath, "w", encoding="utf-8") as file:
+                file.write(json.dumps(data, ensure_ascii=False, indent=4))
             os.replace(temporaryPath, self.filePath)
         except (OSError, PermissionError, TypeError) as error:
             raise PersistenceError(
                 f"Could not write {self.filePath}: {error}"
             ) from error
         finally:
-            if temporaryPath.exists():
-                temporaryPath.unlink()
+            if os.path.exists(temporaryPath):
+                os.remove(temporaryPath)
 
     def getAll(self):
         return self.read()

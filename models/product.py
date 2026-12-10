@@ -1,10 +1,5 @@
 from utils.helpers import createdAt
-from utils.validators import (
-    validateDescription,
-    validatePrice,
-    validateProductName,
-    validateStock,
-)
+from utils.validators import *
 
 
 class Product:
@@ -28,7 +23,7 @@ class Product:
         self.categoryId = str(categoryId)
         self.createdAt = createdAtValue or createdAt()
         self.updatedAt = updatedAtValue or self.createdAt
-        self.isActive = bool(isActive)
+        self.isActive = isActive
 
     @property
     def price(self):
@@ -99,4 +94,4 @@ class Product:
         )
 
     def __str__(self):
-        return f"{self.name} | ${self.price:.2f} | stock: {self.stock}"
+        return f"{self.name} | ${round(self.price, 2)} | stock: {self.stock}"

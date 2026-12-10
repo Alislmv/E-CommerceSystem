@@ -53,7 +53,13 @@ class Customer(User):
         return self.cart.addItem(product, 1)
 
     def removeFromCart(self, product):
-        productId = getattr(product, "id", getattr(product, "productId", product))
+        try:
+            productId = product.id
+        except AttributeError:
+            try:
+                productId = product.productId
+            except AttributeError:
+                productId = product
         return self.cart.removeItem(productId)
 
     def checkout(self, orderService, shippingAddress):

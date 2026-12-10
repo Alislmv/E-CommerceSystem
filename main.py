@@ -1,7 +1,5 @@
-import argparse
 from getpass import getpass
 from html import escape
-from pathlib import Path
 
 from exceptions.customExceptions import ECommerceError
 from repositories.jsonRepo import JsonRepo
@@ -14,18 +12,14 @@ from services.userService import UserService
 from utils.validators import validateOrderStatus
 
 
-ROOT = Path(__file__).resolve().parent
-DATABASE = ROOT / "database"
-
-
 class ECommerceApplication:
     def __init__(self):
-        self.userRepository = JsonRepo(DATABASE / "users.json")
-        self.productRepository = JsonRepo(DATABASE / "products.json")
-        self.categoryRepository = JsonRepo(DATABASE / "categories.json")
-        self.orderRepository = JsonRepo(DATABASE / "orders.json")
+        self.userRepository = JsonRepo("database/users.json")
+        self.productRepository = JsonRepo("database/products.json")
+        self.categoryRepository = JsonRepo("database/categories.json")
+        self.orderRepository = JsonRepo("database/orders.json")
         self.cartRepository = JsonRepo(
-            DATABASE / "carts.json",
+            "database/carts.json",
             idField="customer_id",
         )
 
@@ -62,7 +56,7 @@ class ECommerceApplication:
             return [(item.name, item.id) for item in categories]
 
         def productChoices(products):
-            return [(f"{item.name} — {item.price:.2f} AZN", item.id) for item in products]
+            return [(f"{item.name} — {round(item.price, 2)} AZN", item.id) for item in products]
 
         def productCards(actor, products):
             if not products:
@@ -77,7 +71,7 @@ class ECommerceApplication:
                     '<article class="card">'
                     f'<small>{escape(categories.get(item.categoryId, "General"))}</small>'
                     f'<h3>{escape(item.name)}</h3><p>{escape(item.description)}</p>'
-                    f'<strong>{item.price:.2f} AZN</strong>'
+                    f'<strong>{round(item.price, 2)} AZN</strong>'
                     f'<span>{item.stock} in stock</span></article>'
                 )
             return '<div class="products">' + ''.join(cards) + '</div>'
@@ -86,10 +80,10 @@ class ECommerceApplication:
             if not cart.items:
                 return 'Your cart is empty.'
             lines = [
-                f"{item.name} × {item.quantity} — {item.subtotal:.2f} AZN"
+                f"{item.name} × {item.quantity} — {round(item.subtotal, 2)} AZN"
                 for item in cart.items
             ]
-            return '\n'.join(lines) + f"\n\nTotal: {cart.calculateTotal():.2f} AZN"
+            return '\n'.join(lines) + f"\n\nTotal: {round(cart.calculateTotal(), 2)} AZN"
 
         def authenticate(email, password, role):
             try:
@@ -845,7 +839,7 @@ class ECommerceApplication:
         )
         for key, value in stats.items():
             if key == "totalRevenue":
-                print("Total Revenue: {:.2f} AZN".format(value))
+                print(f"Total Revenue: {round(value, 2)} AZN")
             else:
                 print(f"{key}: {value}")
 
@@ -928,7 +922,7 @@ class ECommerceApplication:
         print(
             f"Name: {product.name}\n"
             f"Description: {product.description}\n"
-            f"Price: {product.price:.2f} AZN\n"
+            f"Price: {round(product.price, 2)} AZN\n"
             f"Stock: {stock}\n"
             f"Category: {categories.get(product.categoryId, 'Unknown')}"
         )
@@ -968,13 +962,13 @@ class ECommerceApplication:
         productId = input("Product ID: ").strip()
         quantity = self._readInt("Quantity: ")
         cart = self.cartService.addToCart(customer, productId, quantity)
-        print(f"Cart total: {cart.calculateTotal():.2f} AZN")
+        print(f"Cart total: {round(cart.calculateTotal(), 2)} AZN")
 
     def _updateCartQuantity(self, customer):
         productId = input("Product ID: ").strip()
         quantity = self._readInt("New quantity (0 removes item): ")
         cart = self.cartService.updateQuantity(customer, productId, quantity)
-        print(f"Cart total: {cart.calculateTotal():.2f} AZN")
+        print(f"Cart total: {round(cart.calculateTotal(), 2)} AZN")
 
     def _removeFromCart(self, customer):
         productId = input("Product ID: ").strip()
@@ -1000,7 +994,7 @@ class ECommerceApplication:
             customer,
             input("Shipping address: ").strip(),
         )
-        print(f"Order {order.id} created. Total: {order.totalPrice:.2f} AZN")
+        print(f"Order {order.id} created. Total: {round(order.totalPrice, 2)} AZN")
 
     def _customerOrders(self, customer):
         while True:
@@ -1101,7 +1095,7 @@ class ECommerceApplication:
         for product in products:
             status = "Active" if product.isActive else "Inactive"
             print(
-                f"{product.id} | {product.name} | {product.price:.2f} AZN | "
+                f"{product.id} | {product.name} | {round(product.price, 2)} AZN | "
                 f"stock={product.stock} | "
                 f"category={categories.get(product.categoryId, 'Unknown')} | "
                 f"{status}"
@@ -1123,10 +1117,10 @@ class ECommerceApplication:
             return
         for item in cart.items:
             print(
-                f"{item.name} | {item.unitPrice:.2f} AZN x {item.quantity} "
-                f"= {item.subtotal:.2f} AZN"
+                f"{item.name} | {round(item.unitPrice, 2)} AZN x {item.quantity} "
+                f"= {round(item.subtotal, 2)} AZN"
             )
-        print(f"Total: {cart.calculateTotal():.2f} AZN")
+        print(f"Total: {round(cart.calculateTotal(), 2)} AZN")
 
     @staticmethod
     def _showOrders(orders):
@@ -1136,7 +1130,7 @@ class ECommerceApplication:
         for order in orders:
             print(
                 f"{order.id} | {order.customerName} | "
-                f"{order.status} | {order.totalPrice:.2f} AZN"
+                f"{order.status} | {round(order.totalPrice, 2)} AZN"
             )
 
     @staticmethod
@@ -1150,10 +1144,10 @@ class ECommerceApplication:
         )
         for item in order.items:
             print(
-                f"- {item.name}: {item.unitPrice:.2f} AZN x {item.quantity} "
-                f"= {item.subtotal:.2f} AZN"
+                f"- {item.name}: {round(item.unitPrice, 2)} AZN x {item.quantity} "
+                f"= {round(item.subtotal, 2)} AZN"
             )
-        print(f"Total: {order.totalPrice:.2f} AZN")
+        print(f"Total: {round(order.totalPrice, 2)} AZN")
 
     @staticmethod
     def _readStatus():
@@ -1208,25 +1202,9 @@ class ECommerceApplication:
             return None
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description="E-Commerce management system")
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument(
-        "--web",
-        action="store_true",
-        help="launch the Gradio storefront (the default)",
-    )
-    mode.add_argument(
-        "--console",
-        action="store_true",
-        help="launch the console menus",
-    )
-    arguments = parser.parse_args(argv)
+def main():
     application = ECommerceApplication()
-    if arguments.console:
-        application.start()
-    else:
-        application.runWeb()
+    application.runWeb()
 
 if __name__ == "__main__":
     try:

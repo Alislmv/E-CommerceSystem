@@ -7,7 +7,7 @@ class Category:
         self.id = str(id)
         self.name = validateName(name, "Category name")
         self.description = validateDescription(description)
-        self.isActive = bool(isActive)
+        self.isActive = isActive
         self.updatedAt = updatedAt or createdAt()
 
     def update(self, name, description):

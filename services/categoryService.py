@@ -1,8 +1,4 @@
-from exceptions.customExceptions import (
-    CategoryNotFoundError,
-    DuplicateCategoryError,
-    ValidationError,
-)
+from exceptions.customExceptions import *
 from models.category import Category
 from services.authService import requireAdmin
 from utils.helpers import uniqueId

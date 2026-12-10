@@ -23,7 +23,7 @@ class User:
         self.__passwordSalt = passwordSalt
         self.role = role
         self.createdAt = createdAt
-        self.isBlocked = bool(isBlocked)
+        self.isBlocked = isBlocked
 
     def getFullName(self):
         return f"{self.name} {self.surname}"

@@ -65,14 +65,14 @@ class ProductService:
         query = str(query).strip()
         products = self.listProducts(actor)
         categories = {
-            str(item["id"]): item["name"].casefold()
+            str(item["id"]): item["name"].lower()
             for item in self.categoryRepository.getAll()
         }
         return [
             product
             for product in products
-            if query in product.id.casefold()
-            or query in product.name.casefold()
+            if query in product.id.lower()
+            or query in product.name.lower()
             or query in categories.get(product.categoryId, "")
         ]
 

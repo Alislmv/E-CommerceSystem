@@ -12,5 +12,40 @@
         "description": "fruits",
         "is_active": true,
         "updated_at": "2026-12-09T21:39:06.332869"
+    },
+    {
+        "id": "d41a6f20",
+        "name": "Dairy",
+        "description": "Milk, cheese and other dairy products",
+        "is_active": true,
+        "updated_at": "2026-12-10T10:59:00.000000"
+    },
+    {
+        "id": "4b8c2e19",
+        "name": "Vegetables",
+        "description": "Fresh vegetables",
+        "is_active": true,
+        "updated_at": "2026-12-10T10:59:00.000000"
+    },
+    {
+        "id": "e26d7190",
+        "name": "Bakery",
+        "description": "Bread and baked goods",
+        "is_active": true,
+        "updated_at": "2026-12-10T10:59:00.000000"
+    },
+    {
+        "id": "a58c3f71",
+        "name": "Beverages",
+        "description": "Water, juice and drinks",
+        "is_active": true,
+        "updated_at": "2026-12-10T10:59:00.000000"
+    },
+    {
+        "id": "c91e0a42",
+        "name": "Pantry",
+        "description": "Rice and everyday pantry items",
+        "is_active": true,
+        "updated_at": "2026-12-10T10:59:00.000000"
     }
 ]
