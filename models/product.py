@@ -23,8 +23,8 @@ class Product:
         self.id = str(id)
         self.name = validateProductName(name)
         self.description = validateDescription(description)
-        self.price = validatePrice(price)
-        self.stock = validateStock(stock)
+        self.price = price
+        self.stock = stock
         self.categoryId = str(categoryId)
         self.createdAt = createdAtValue or createdAt()
         self.updatedAt = updatedAtValue or self.createdAt
@@ -32,17 +32,25 @@ class Product:
 
     @property
     def price(self):
-        return self.price
+        return self._price
+
+    @price.setter
+    def price(self, value):
+        self._price = validatePrice(value)
 
     @property
     def stock(self):
-        return self.stock
+        return self._stock
+
+    @stock.setter
+    def stock(self, value):
+        self._stock = validateStock(value)
 
     def update(self, name, description, price, stock, categoryId):
         self.name = validateProductName(name)
         self.description = validateDescription(description)
-        self.price = validatePrice(price)
-        self.stock = validateStock(stock)
+        self.price = price
+        self.stock = stock
         self.categoryId = str(categoryId)
         self.updatedAt = createdAt()
 

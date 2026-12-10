@@ -1,1 +1,24 @@
-[]
+[
+    {
+        "id": "552708e5",
+        "name": "keyboard",
+        "description": "Electronics",
+        "price": 250.0,
+        "stock": 24,
+        "category_id": "9267cc77",
+        "created_at": "2026-12-09T21:30:10.254879",
+        "updated_at": "2026-12-09T21:53:31.824635",
+        "is_active": true
+    },
+    {
+        "id": "a2773f5c",
+        "name": "alma",
+        "description": "fruits",
+        "price": 2.5,
+        "stock": 0,
+        "category_id": "c1bada45",
+        "created_at": "2026-12-09T21:40:45.897523",
+        "updated_at": "2026-12-09T21:51:45.756667",
+        "is_active": true
+    }
+]

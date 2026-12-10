@@ -4,10 +4,21 @@
         "name": "Ali",
         "surname": "Salimov",
         "email": "alisalimov123@gmail.com",
-        "password_hash": "97231538ce0bd3f7669c1a52662a7a328aa4c2d404d28d44bfc0a1d0a3fcb6a4",
-        "password_salt": "3746cd94453d8486d98942b53ec454a2",
+        "password_hash": "2322013e94b7a9a4d0eb7630f3a34db8e4c99701d5d682a97b76e2c3d14a5ecd",
+        "password_salt": "7b437557e799891af9d6c879fe7d2641",
         "role": "admin",
         "created_at": "2026-12-09T14:54:09.392990",
+        "is_blocked": false
+    },
+    {
+        "id": "4142225e",
+        "name": "Cavid",
+        "surname": "Aliyev",
+        "email": "cavidaliyev@gmail.com",
+        "password_hash": "5e8c7170dc4e4ef3397e0d2bf34d3339ab04533b43ed44043b9f41c264011986",
+        "password_salt": "ee6439535b5cb37a6ca37402817872e5",
+        "role": "customer",
+        "created_at": "2026-12-09T21:48:53.950191",
         "is_blocked": false
     }
 ]

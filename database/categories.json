@@ -1,1 +1,16 @@
-[]
+[
+    {
+        "id": "9267cc77",
+        "name": "Electronics",
+        "description": "Electronics",
+        "is_active": true,
+        "updated_at": "2026-12-09T21:30:04.771314"
+    },
+    {
+        "id": "c1bada45",
+        "name": "fruits",
+        "description": "fruits",
+        "is_active": true,
+        "updated_at": "2026-12-09T21:39:06.332869"
+    }
+]

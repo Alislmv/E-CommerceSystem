@@ -1,0 +1,56 @@
+[
+    {
+        "id": "c547860e",
+        "customer_id": "4142225e",
+        "customer_name": "Cavid Aliyev",
+        "items": [
+            {
+                "product_id": "a2773f5c",
+                "name": "alma",
+                "unit_price": 2.5,
+                "quantity": 2,
+                "subtotal": 5.0
+            }
+        ],
+        "total_price": 5.0,
+        "order_date": "2026-12-09T21:50:33.852795",
+        "status": "Pending",
+        "shipping_address": "port baku"
+    },
+    {
+        "id": "b15c5e57",
+        "customer_id": "4142225e",
+        "customer_name": "Cavid Aliyev",
+        "items": [
+            {
+                "product_id": "a2773f5c",
+                "name": "alma",
+                "unit_price": 2.5,
+                "quantity": 1,
+                "subtotal": 2.5
+            }
+        ],
+        "total_price": 2.5,
+        "order_date": "2026-12-09T21:51:45.756645",
+        "status": "Pending",
+        "shipping_address": "port baku"
+    },
+    {
+        "id": "e7eb6264",
+        "customer_id": "4142225e",
+        "customer_name": "Cavid Aliyev",
+        "items": [
+            {
+                "product_id": "552708e5",
+                "name": "keyboard",
+                "unit_price": 250.0,
+                "quantity": 1,
+                "subtotal": 250.0
+            }
+        ],
+        "total_price": 250.0,
+        "order_date": "2026-12-09T21:53:31.824607",
+        "status": "Pending",
+        "shipping_address": "dsfdg"
+    }
+]

@@ -119,19 +119,49 @@ class ECommerceApplication:
         def adminSignIn(email, password):
             userId, message = authenticate(email, password, 'admin')
             if userId is None:
-                return None, message, gr.update(visible=True), gr.update(visible=False), gr.update(choices=[]), '', '', '', ''
+                return (
+                    None, message, gr.update(visible=True), gr.update(visible=False),
+                    gr.update(choices=[]), '', '', '', '', [], '',
+                )
             try:
                 actor = self._webActor(userId, 'admin')
                 categories = self.categoryService.listCategories(actor)
                 products = self.productService.listProducts(actor)
+                customers = self.userService.listCustomers(actor)
                 return (
                     userId, message, gr.update(visible=False), gr.update(visible=True),
                     gr.update(choices=categoryChoices(categories)), productCards(actor, products),
                     gr.update(value=actor.name), gr.update(value=actor.surname),
-                    gr.update(value=actor.email),
+                    gr.update(value=actor.email), customerRows(customers),
+                    f'{len(customers)} customer(s) loaded.',
                 )
             except (ECommerceError, ValueError, TypeError, OSError) as error:
-                return None, f'Could not load dashboard: {error}', gr.update(visible=True), gr.update(visible=False), gr.update(choices=[]), '', '', '', ''
+                return (
+                    None, f'Could not load dashboard: {error}',
+                    gr.update(visible=True), gr.update(visible=False),
+                    gr.update(choices=[]), '', '', '', '', [], '',
+                )
+
+        def customerRows(customers):
+            return [
+                [
+                    customer.id,
+                    customer.name,
+                    customer.surname,
+                    customer.email,
+                    'Blocked' if customer.isBlocked else 'Active',
+                    customer.createdAt,
+                ]
+                for customer in customers
+            ]
+
+        def refreshCustomers(userId):
+            try:
+                admin = self._webActor(userId, 'admin')
+                customers = self.userService.listCustomers(admin)
+                return customerRows(customers), f'{len(customers)} customer(s) loaded.'
+            except (ECommerceError, ValueError, TypeError, OSError) as error:
+                return [], f'Could not load customers: {error}'
 
         def saveAdminProfile(userId, name, surname, email):
             try:
@@ -338,6 +368,16 @@ class ECommerceApplication:
                         categoryDescription = gr.Textbox(label='Description')
                         addCategoryButton = gr.Button('Add category', variant='primary')
                         categoryMessage = gr.Markdown()
+                    with gr.Tab('Customers'):
+                        refreshCustomersButton = gr.Button('Refresh customers')
+                        customerListMessage = gr.Markdown()
+                        customerTable = gr.Dataframe(
+                            headers=['Customer ID', 'First name', 'Last name', 'Email', 'Status', 'Created'],
+                            datatype='str',
+                            value=[],
+                            interactive=False,
+                            show_search='filter',
+                        )
                     with gr.Tab('Profile'):
                         adminProfileName = gr.Textbox(label='First name')
                         adminProfileSurname = gr.Textbox(label='Last name')
@@ -355,7 +395,12 @@ class ECommerceApplication:
             role.change(lambda choice: (gr.update(visible=choice == 'Customer'), gr.update(visible=choice == 'Administrator'), gr.update(visible=False), gr.update(visible=False), None), role, [customerAuth, adminAuth, customerStore, adminStore, userState])
             customerLogin.click(customerSignIn, [customerEmail, customerPassword], [userState, customerMessage, customerAuth, customerStore, catalog, selectedProduct, cart])
             registerButton.click(registerCustomer, [customerName, customerSurname, registerEmail, registerPassword, registerConfirm], customerMessage)
-            adminLogin.click(adminSignIn, [adminEmail, adminPassword], [userState, adminMessage, adminAuth, adminStore, productCategory, adminCatalog, adminProfileName, adminProfileSurname, adminProfileEmail])
+            adminLogin.click(adminSignIn, [adminEmail, adminPassword], [userState, adminMessage, adminAuth, adminStore, productCategory, adminCatalog, adminProfileName, adminProfileSurname, adminProfileEmail, customerTable, customerListMessage])
+            refreshCustomersButton.click(
+                refreshCustomers,
+                [userState],
+                [customerTable, customerListMessage],
+            )
             saveAdminProfileButton.click(
                 saveAdminProfile,
                 [userState, adminProfileName, adminProfileSurname, adminProfileEmail],
